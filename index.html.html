@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kimova Agency — Professional Video Editing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------- CSS STYLES -------------------------- */
+    
+    /* المتغيرات الأساسية */
+    :root {
+      --primary-color: #9013fe; /* Purple */
+      --secondary-color: #2bff88; /* Green */
+      --dark-background: #090a12;
+      --text-light: #d0d0d0;
+      --card-background: #111117; /* خلفية البطاقات الصلبة */
+      --border-color: rgba(255, 255, 255, 0.08);
+      --glow-color: #9013fe; /* لون التوهج الجديد */
+    }
+
+    /* ---------------- HTML & SMOOTH SCROLL ---------------- */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* ---------------- GLOW & ANIMATION ---------------- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #04040a 0%, var(--dark-background) 100%);
+      font-family: 'Poppins', "Arial", sans-serif;
+      color: white;
+      overflow-x: hidden;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    a {
+        text-decoration: none;
+        color: white;
+        transition: 0.3s ease;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 8%;
+    }
+    
+    .brand-link { 
+        font-size: 26px; 
+        font-weight: 700; 
+        text-transform: uppercase; 
+        color: white;
+        cursor: pointer;
+    }
+    .brand-link:hover {
+        color: var(--secondary-color);
+    }
+    
+    .nav-links a {
+      margin: 0 10px;
+      padding: 10px 15px;
+      font-size: 15px;
+      color: var(--text-light);
+      position: relative;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .cta {
+      padding: 14px 26px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #2bff88, #72ffb0);
+      color: black !important;
+      font-weight: 700;
+    }
+    .cta:hover {
+        opacity: 0.9;
+    }
+    
+    /* 🔴 التعديل لإخفاء زر قائمة الهامبرغر على شاشات الكمبيوتر 🔴 */
+    .menu-toggle {
+        display: none;
+    }
+
+    /* ---------------- HERO ---------------- */
+    .hero { padding: 180px 8% 150px; text-align: center; }
+    .eyebrow {
+        font-size: 16px;
+        color: var(--secondary-color);
+        margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      line-height: 1.1;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    .lead {
+        font-size: 20px;
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto 40px auto;
+    }
+
+    /* Hero Buttons */
+    .buttons { margin-top: 30px; }
+    .buttons a {
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+    .buttons .btn-primary {
+      background: linear-gradient(90deg, #9013fe 0%, #d800ff 100%);
+      color: #fff !important;
+      box-shadow: 0 8px 20px rgba(144, 19, 254, 0.4);
+      border: none;
+    }
+    .buttons .btn-primary:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 12px 30px rgba(144, 19, 254, 0.6);
+    }
+    .buttons .btn-secondary {
+      background: transparent;
+      color: var(--secondary-color) !important;
+      border: 2px solid var(--secondary-color);
+      box-shadow: none;
+    }
+    .buttons .btn-secondary:hover {
+      background: var(--secondary-color);
+      color: var(--dark-background) !important;
+      transform: translateY(-2px);
+    }
+    
+    /* ---------------- SERVICE & WHY US COMMON STYLES ---------------- */
+    #services, #why-us, #testimonials, #work, #faqs {
+        padding: 80px 8%;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #services h2, #why-us h2, #testimonials h2, #work h2, #faqs h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+    #testimonials h2, #work h2, #faqs h2 { margin-bottom: 40px; }
+
+
+    .services-subtitle, .why-us-subtitle {
+        color: var(--text-light);
+        font-size: 18px;
+        margin-bottom: 50px;
+    }
+
+    .service-grid, .why-us-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    /* تنسيق البطاقات المشترك */
+    .service-card, .why-us-card {
+        background: var(--card-background);
+        padding: 40px 30px;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-card:hover, .why-us-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--glow-color);
+        box-shadow: 0 0 20px rgba(144, 19, 254, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+    
+    .service-card h3, .why-us-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .service-card p, .why-us-card p {
+        color: #c8c8c8;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    
+    /* ---------------- WHY US SECTION ---------------- */
+    .why-us-card h3 {
+        color: var(--secondary-color);
+    }
+
+
+    /* ---------------- TESTIMONIALS SECTION ---------------- */
+    .testimonial-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .testimonial-card {
+        background: var(--card-background);
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%; 
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 15px rgba(43, 255, 136, 0.3);
+    }
+
+    .review-text {
+        font-size: 16px;
+        color: var(--text-light);
+        margin-bottom: 25px;
+        line-height: 1.7;
+    }
+    
+    .testimonial-card iframe {
+        width: 100%;
+        height: 280px;
+        border-radius: 12px;
+        border: none;
+        margin-bottom: 20px;
+        aspect-ratio: 16/9; /* نسبة العرض إلى الارتفاع لليوتيوب */
+    }
+
+    .reviewer-name {
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .reviewer-title {
+        color: var(--secondary-color);
+        font-size: 14px;
+    }
+
+    /* ---------------- WORK SECTION ---------------- */
+    #work {
+      padding: 80px 8%;
+      text-align: center;
+    }
+    .work-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        justify-content: center;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+    .work-card {
+      width: 100%;
+      background: #111117;
+      border-radius: 18px;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.4s ease;
+    }
+    .work-card:hover {
+        transform: translateY(-10px) scale(1.01);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 15px var(--secondary-color);
+    }
+    .work-card iframe {
+      width: 100%; 
+      height: 260px; 
+      border-radius: 14px; 
+      border: none;
+      aspect-ratio: 9/16; /* نسبة العرض إلى الارتفاع للفيديوهات القصيرة (تيك توك، ريلز) */
+    }
+
+    /* ---------------- FAQ SECTION ---------------- */
+    #faqs {
+      padding: 80px 8%;
+      max-width: 900px;
+      margin: auto;
+    }
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .faq-item {
+      background: var(--card-background);
+      border: 1px solid var(--border-color);
+      padding: 12px 18px; 
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .faq-item:hover {
+      background: #1a1a24;
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px; 
+      font-weight: 600;
+      padding: 5px 0;
+    }
+    .faq-item .icon {
+      font-size: 24px; 
+      transition: 0.3s;
+      color: var(--secondary-color);
+      font-weight: bold;
+      line-height: 1;
+    }
+    .faq-item.active .icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--text-light);
+      font-size: 15px;
+      line-height: 1.5;
+      transition: max-height 0.4s ease, margin-top 0.4s ease;
+      margin-top: 0;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      margin-top: 10px; 
+    }
+    
+    /* ---------------- FINAL CTA SECTION ---------------- */
+    #final-cta {
+        padding: 100px 8%;
+        text-align: center;
+        background: linear-gradient(180deg, var(--dark-background), #1a1a24);
+    }
+    
+    #final-cta .cta-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 55px;
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+    
+    #final-cta .cta-subtitle {
+        font-size: 20px;
+        color: var(--text-light);
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin: 0 auto 50px auto;
+    }
+    
+    #final-cta .cta-button {
+        padding: 18px 40px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #9013fe 0%, #d800ff 100%);
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 18px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(144, 19, 254, 0.4);
+        display: inline-block;
+    }
+    
+    #final-cta .cta-button:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 12px 30px rgba(144, 19, 254, 0.6);
+    }
+
+    /* ---------------- MEDIA QUERIES FOR RESPONSIVENESS ---------------- */
+    
+    /* للهواتف الصغيرة والكبيرة (أقصى عرض 768 بكسل) */
+    @media (max-width: 768px) {
+        .navbar {
+            flex-direction: column;
+            padding: 20px 5%;
+            align-items: flex-start;
+            position: relative;
+        }
+        
+        /* زر قائمة الهامبرغر */
+        .menu-toggle {
+            display: block; /* إظهاره فقط على الجوال */
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            position: absolute; 
+            right: 20px;
+            top: 20px;
+            z-index: 1001; 
+        }
+
+        .nav-links {
+            display: none; /* إخفاء القائمة في البداية */
+            flex-direction: column;
+            width: 100%;
+            margin-top: 15px;
+            background-color: #1a1a24; 
+            position: absolute;
+            top: 70px; 
+            left: 0;
+            padding: 10px 0;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .nav-links.active {
+            display: flex; /* إظهار القائمة عند تفعيلها */
+        }
+        
+        .nav-links a {
+            margin: 5px 0;
+            padding: 10px;
+            width: 90%; 
+            text-align: center;
+            border-radius: 8px;
+            align-self: center; 
+        }
+
+        .cta {
+            display: none; 
+        }
+
+        /* تنسيق قسم البطل (Hero) */
+        .hero { 
+            padding: 120px 5% 80px; 
+        }
+
+        h1 {
+            font-size: 40px; 
+        }
+        
+        .lead {
+            font-size: 16px; 
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .buttons a {
+            margin: 0;
+            width: 80%; 
+            align-self: center;
+            justify-content: center;
+        }
+        
+        /* تنسيق الأقسام الداخلية */
+        #services, #why-us, #testimonials, #work, #faqs {
+            padding: 50px 5%;
+        }
+
+        #services h2, #why-us h2, #testimonials h2, #work h2, #faqs h2 {
+            font-size: 35px;
+        }
+
+        .services-subtitle, .why-us-subtitle {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .service-grid, .why-us-grid, .work-list {
+            grid-template-columns: 1fr; /* عمود واحد فقط */
+            gap: 20px;
+        }
+        
+        /* ------------------ تعديل حجم الفيديو (التعديل المطلوب) ------------------ */
+        
+        /* لجعل إطارات الفيديو في قسم الشهادات أكبر */
+        .testimonial-card iframe {
+            height: 220px; 
+            aspect-ratio: 16/9; 
+        }
+
+        /* لجعل إطارات الفيديو في قسم الأعمال (Short Form) أكبر */
+        .work-card iframe {
+            height: 450px; /* زيادة الارتفاع بشكل كبير ليناسب الفيديوهات العمودية ويبرزها */
+            aspect-ratio: 9/16; 
+        }
+        /* ---------------------------------------------------------------------- */
+
+
+        /* تنسيق قسم الـ CTA النهائي */
+        #final-cta {
+            padding: 60px 5%;
+        }
+
+        #final-cta .cta-title {
+            font-size: 38px;
+        }
+        
+        #final-cta .cta-subtitle {
+            font-size: 16px;
+        }
+        
+        #final-cta .cta-button {
+            padding: 16px 30px;
+            font-size: 16px;
+        }
+    }
+
+    /* استعلام إضافي للأجهزة اللوحية ( Tablet ) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .navbar {
+            padding: 25px 5%;
+        }
+
+        .hero { 
+            padding: 150px 5% 100px; 
+        }
+
+        h1 {
+            font-size: 55px;
+        }
+        
+        .service-grid, .why-us-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .work-list {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <a class="brand-link" href="#home">
+      kimova agency
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button> <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faqs">FAQs</a>
+    </div>
+    <a class="cta" href="https://www.instagram.com/mohaxx_benayad?igsh=MWxpNWl4aHZ5NnltMQ%3D%3D&utm_source=qr">Send DM</a>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">
+        Entrepreneurs who want to produce high quality content online...
+      </div>
+
+      <h1>
+        Scale your brand with high-quality video editing <br>
+        that stands out
+      </h1>
+      <p class="lead">
+        We help entrepreneurs attract their dream customers by delivering stunning video design and seamless editing.
+      </p>
+      
+      <div class="buttons">
+        <a class="btn-primary" href="https://www.instagram.com/mohaxx_benayad?igsh=MWxpNWl4aHZ5NnltMQ%3D%3D&utm_source=qr">
+          <span>&#x2709;</span> Send DM
+        </a>
+        <a class="btn-secondary" href="#work">
+          <span>&#x1F4F8;</span> See Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>How can we help you?</h2>
+    <p class="services-subtitle">
+        From Youtube, to Instagram, to TikTok video editing, and Designing, we've got you covered on everything front.
+    </p>
+
+    <div class="service-grid">
+        
+        <div class="service-card">
+            <h3>Long form Editing</h3>
+            <p>
+                We will both help you to create high rentantion content for youtube to take your brand on next level
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Short form Editing</h3>
+            <p>
+                We will both help you to create high rentantion reel for instagram & tiktok to take your brand on next level
+            </p>
+        </div>
+
+        <div class="service-card motion-graphics-card">
+            <h3>Motion Graphics</h3>
+            <p>
+                We will help you to get attention of your audience through high quality Motion Graphics and thumbnail designs
+            </p>
+        </div>
+
+    </div>
+  </section>
+  <hr>
+
+  <section id="why-us">
+    <h2>Why Choose Kimova?</h2>
+    <p class="why-us-subtitle">
+        We focus on three main pillars to guarantee your success.
+    </p>
+
+    <div class="why-us-grid">
+        
+        <div class="why-us-card">
+            <h3>&#x23F1; Delivery on Time</h3>
+            <p>
+                We respect your content schedule and ensure all videos are delivered according to the agreed-upon deadline, guaranteeing consistency for your brand.
+            </p>
+        </div>
+
+        <div class="why-us-card">
+            <h3>&#x267B; Unlimited Revisions</h3>
+            <p>
+                We offer unlimited revisions to ensure the final product perfectly matches your vision and brand requirements, providing peace of mind.
+            </p>
+        </div>
+
+        <div class="why-us-card">
+            <h3>&#x1F3C6; Proven Expertise</h3>
+            <p>
+                You'll work with experts who have over 2+ years of experience delivering high-quality, high-retention video content for entrepreneurs.
+            </p>
+        </div>
+
+    </div>
+  </section>
+  <hr>
+
+
+  <section id="testimonials">
+    <h2>What Clients Say</h2>
+
+    <div class="testimonial-grid">
+        
+        <div class="testimonial-card">
+            <iframe src="https://player.vimeo.com/video/1139646363" allowfullscreen></iframe>
+            <p class="review-text">
+                "This video perfectly showcases the quality and creativity we get from Kimova Agency. Excellent work!"
+            </p>
+            <div class="reviewer-info">
+                <div class="reviewer-name">Video Testimonial</div>
+                <div class="reviewer-title">Satisfied Client</div>
+            </div>
+        </div>
+        
+    </div>
+  </section>
+  <hr>
+
+  <section id="work">
+    <h2>Short Form Editing Work</h2>
+    <div class="work-list">
+
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1139577186" allowfullscreen></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1139570152" allowfullscreen></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1128690403" allowfullscreen></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1128690343" allowfullscreen></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1081089670" allowfullscreen></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.vimeo.com/video/1080702115" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </section>
+  <hr>
+
+
+  <section id="faqs">
+    <h2>FAQs</h2>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How long does it take to edit a video?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          The timeline depends on the video's complexity and length. Short-form content usually takes 1-3 days, while longer projects may require up to a week. We provide an estimated delivery date upon project initiation.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What types of videos do you edit?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          We specialize in professional editing for entrepreneurs, including: short-form content (Reels, TikToks), YouTube videos, testimonial videos, course content, and corporate advertisements.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I request revisions?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes, we include a set number of revisions in all our packages to ensure you are 100% satisfied with the final product.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What is the cost of your services?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Our pricing is tailored to the specific needs of your project. Please contact us with details about your video requirements for a custom quote.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How can I get started?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Simply click the "Send DM" button above or visit our contact page to fill out a brief form detailing your project. We will get back to you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="final-cta">
+    <h2 class="cta-title">
+        Ready to scale your brand to new heights?
+    </h2>
+    <p class="cta-subtitle">
+        It might be the start of something big!
+    </p>
+    <a href="https://www.instagram.com/mohaxx_benayad?igsh=MWxpNWl4aHZ5NnltMQ%3D%3D&utm_source=qr" class="cta-button">Send DM</a>
+  </section>
+
+
+  <script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const question = item.querySelector('.faq-question');
+      
+      question.addEventListener('click', () => {
+        // Toggle the 'active' class
+        if (item.classList.contains('active')) {
+            item.classList.remove('active');
+        } else {
+            // Close all other open items
+            document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                activeItem.classList.remove('active');
+            });
+            // Open the current item
+            item.classList.add('active');
+        }
+      });
+    });
+
+    // JavaScript for the mobile navigation toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const navLinksItems = navLinks.querySelectorAll('a');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close nav menu when a link is clicked (optional for better UX)
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+  </script>
+
+</body>
+</html>
